@@ -1,0 +1,15 @@
+{
+  "name": "Göz Atölyesi – Hızlı Okuma Göz Egzersizleri",
+  "short_name": "Göz Atölyesi",
+  "description": "Hızlı okuma için göz egzersizleri",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120D2B",
+  "theme_color": "#120D2B",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
