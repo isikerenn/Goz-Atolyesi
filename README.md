@@ -20,10 +20,10 @@ Tek bir `index.html` dosyasından oluşur; kurulum, derleme veya sunucu gerektir
 ## Özellikler
 
 - **5 göz egzersizi:** takip, sıçrama, çevresel görüş, tek kelime okuma ve genişleyen odak
-- **Günlük 10 dakikalık hedef:** ana sayfada yüzde ve dakika olarak ilerleme kartı
+- **Seçilebilir günlük hedef (5 / 10 / 15 dk):** ana sayfada yüzde ve dakika olarak ilerleme kartı, seçim kaydedilir
 - **İstatistikler:** toplam süre, gün serisi, haftalık aktivite barları ve çevresel görüş rekorları
 - **TR / EN dil desteği:** tüm arayüz tek dokunuşla değişir, seçim kaydedilir
-- **Koyu ve açık tema:** telefonun temasına otomatik uyum sağlar
+- **Karanlık / aydınlık tema:** ilk açılışta telefonun temasına uyar; ana sayfadaki güneş / ay düğmesiyle elle değiştirilebilir, seçim kaydedilir
 - **Çevrimdışı çalışır:** veriler yalnızca cihazda tutulur, hesap veya sunucu yoktur
 
 ## Egzersizler
@@ -42,8 +42,8 @@ Tek bir `index.html` dosyasından oluşur; kurulum, derleme veya sunucu gerektir
 |---|---|---|
 | ![Ana sayfa](screenshots/01-ana-sayfa.png) | ![İstatistikler](screenshots/02-istatistikler.png) | ![English](screenshots/03-english.png) |
 
-- Günlük hedef kartı, bugünkü çalışma süreni 10 dakikaya göre gösterir.
-- Haftalık aktivite barları (Pzt–Paz) çalıştıkça dolar. 10 dakikaya ulaşan günün barı camgöbeği olur.
+- Günlük hedef kartı, bugünkü çalışma süreni seçtiğin hedefe (5, 10 veya 15 dakika) göre gösterir. Hedefi kartın altındaki düğmelerle değiştirebilirsin.
+- Haftalık aktivite barları (Pzt–Paz) seçili hedefe göre dolar. Hedefe ulaşan günün barı camgöbeği olur.
 - Çevresel görüş rekorları 3×3, 4×4 ve 5×5 için yan yana listelenir.
 
 ## Kullanım
@@ -59,7 +59,7 @@ Tek bir `index.html` dosyasından oluşur; kurulum, derleme veya sunucu gerektir
 ## Veriler nasıl tutulur?
 
 Tüm veriler tarayıcının `localStorage` alanında, `goz` anahtarı altında saklanır:
-günlük çalışma süreleri, toplam süre, çalışılan günler, çevresel görüş rekorları ve dil seçimi.
+günlük çalışma süreleri, seçilen hedef süresi, toplam süre, çalışılan günler, çevresel görüş rekorları, dil ve tema seçimi.
 
 - Veriler cihaz ve tarayıcıya özeldir, hiçbir yere gönderilmez.
 - Tarayıcı verileri temizlenirse geçmiş silinir.
@@ -92,5 +92,5 @@ goz-atolyesi/
 
 **Eye Studio** (Göz Atölyesi) is a mobile-first web app with five eye exercises that help build speed-reading skills:
 smooth tracking, line jumps, peripheral vision (Schulte tables in 3×3 / 4×4 / 5×5), word-flash reading (1–3 words at a time)
-and expanding focus. It includes a 10-minute daily goal, weekly activity bars, per-size records and a TR / EN language switch.
+and expanding focus. It includes a selectable daily goal (5, 10 or 15 minutes), weekly activity bars, per-size records, a TR / EN language switch and a dark / light theme toggle.
 All data stays on your device (`localStorage`). Open `index.html` in any modern browser, or host it with GitHub Pages and add it to your Android home screen.
