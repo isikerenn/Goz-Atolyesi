@@ -28,6 +28,10 @@ The whole app is a single `index.html` file: no installation, build step or serv
 
 ## Exercises
 
+<p align="center"><img src="screenshots/09-exercises.png" width="320" alt="Exercises area"></p>
+
+The exercises area shows Tracking line as a wide card on top and the other four exercises as tiles below. Each card has a small drawing of its exercise screen, a short description and the skill it trains.
+
 | | Exercise | What it does |
 |---|---|---|
 | <img src="screenshots/04-tracking-line.png" width="180" alt="Tracking line"> | **Tracking line** | Follow the light with your eyes only. Horizontal, vertical, infinity and circle patterns with a 1–10 speed setting. Builds smooth line tracking. |

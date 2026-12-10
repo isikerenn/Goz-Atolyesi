@@ -27,8 +27,9 @@ h1,h2,h3,.big{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;le
 #app{width:100%;max-width:480px;padding:20px 18px 120px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 .top h1{font-size:24px;font-weight:800}
-.pill{background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:600;font-size:14px}
-.hero{position:relative;border-radius:34px;padding:22px;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,#5B3FD1 0,#2A1C6E 45%,#1A1245 100%);color:#fff;min-height:250px;border:1px solid rgba(255,255,255,.14)}
+:root{--sf:linear-gradient(150deg,var(--card),var(--bg2));--sh:0 6px 18px -12px rgba(0,0,0,.45)}
+.pill{background:var(--sf);border:1px solid var(--line);border-radius:99px;padding:0 12px;height:38px;font-weight:600;font-size:14px;box-shadow:var(--sh)}
+.hero{position:relative;border-radius:24px;padding:22px;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,#5B3FD1 0,#2A1C6E 45%,#1A1245 100%);color:#fff;min-height:250px;border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 32px -18px rgba(43,24,140,.8)}
 .hero h2{font-size:30px;line-height:1.05;font-weight:800;max-width:220px;position:relative;z-index:2}
 .hero p{margin:10px 0 0;max-width:210px;color:#CFC6FF;font-size:14px;position:relative;z-index:2}
 .hero svg{position:absolute;right:-30px;bottom:-10px;width:300px;height:170px}
@@ -36,8 +37,19 @@ h1,h2,h3,.big{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;le
 .stat{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:12px}
 .stat b{display:block;font:800 22px "Bricolage Grotesque",sans-serif}
 .stat span{font-size:12px;color:var(--mute)}
-.goal{margin:14px 0 22px;background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:18px}
-.gh{display:flex;justify-content:space-between;color:var(--mute);font-weight:600;font-size:14px}
+.goal{--ac:var(--gold);position:relative;overflow:hidden;margin:14px 0 22px;background:var(--sf);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:var(--sh)}
+.goal.done{--ac:var(--cyan)}
+.goal::before,.tipc::before{content:"";position:absolute;right:-34px;top:-34px;width:120px;height:120px;border-radius:50%;background:var(--ac);opacity:.1;filter:blur(28px);pointer-events:none}
+.gh{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-weight:600;font-size:14px}
+.gl{display:flex;align-items:center;gap:10px}
+.gi{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#FFD97A,#FFC857 55%,#FF9F43);color:#241300;box-shadow:0 8px 18px -10px var(--ac)}
+.goal.done .gi{background:linear-gradient(135deg,#9CF3F6,#5CE1E6);color:#0A1630}
+.gi svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gi svg .f{fill:currentColor;stroke:none}
+.tipc{--ac:var(--cyan);position:relative;overflow:hidden;display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:24px;background:var(--sf);box-shadow:var(--sh)}
+.tipc .gi{background:linear-gradient(135deg,#9CF3F6,#5CE1E6);color:#0A1630}
+.tipc p{margin:0;color:var(--mute);font-size:13.5px;line-height:1.45}
+.tipc p b{color:var(--ink);font-weight:700}
 .gm{color:var(--ink)}
 .gp{font:800 44px/1.1 "Bricolage Grotesque",sans-serif;color:var(--gold);margin:6px 0 12px}
 .gt{height:14px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
@@ -46,18 +58,33 @@ h1,h2,h3,.big{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;le
 .goal.done .gp{color:var(--cyan)}
 .gn{margin:10px 0 0;font-size:13.5px;color:var(--mute)}
 .gs{display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.gs .chip{flex:1;padding:8px 0}
+.gs .chip{flex:1;padding:9px 0;background:var(--bg)}
+.gs .chip.on{background:var(--cyan)}
 h3.sec{font-size:20px;margin:0 0 12px}
-.list{display:flex;flex-direction:column;gap:12px}
-.ex{display:flex;gap:14px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--r);padding:14px;font:inherit;cursor:pointer}
-.ex:active{transform:scale(.98)}
-.ic{flex:none;width:60px;height:60px;border-radius:20px;display:grid;place-items:center}
-.ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ic svg .f{fill:currentColor;stroke:none}
+.exh{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px}
+.exh h3{margin:0}.exh span{color:var(--mute);font-size:13px;font-weight:600}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ex{position:relative;overflow:hidden;text-align:left;width:100%;border:1px solid var(--line);background:linear-gradient(150deg,var(--card),var(--bg2));color:var(--ink);border-radius:24px;padding:16px;font:inherit;cursor:pointer;box-shadow:0 6px 18px -12px rgba(0,0,0,.45);transition:transform .15s,border-color .2s,box-shadow .2s}
+.ex::before{content:"";position:absolute;right:-34px;top:-34px;width:120px;height:120px;border-radius:50%;background:var(--ac);opacity:.1;filter:blur(28px);pointer-events:none}
+.ex:hover{border-color:color-mix(in srgb,var(--ac) 45%,var(--line))}
+.ex:active{transform:scale(.97);box-shadow:none}
+.tile{display:flex;flex-direction:column;align-items:flex-start;min-height:140px}
+.tile .ic{margin-bottom:0}
+.tile b{font:700 16px/1.2 "Bricolage Grotesque",sans-serif;margin-top:18px}
+.tile small{margin-top:8px;display:inline-block;color:var(--mute);font-size:12px;font-weight:600;line-height:1;padding:6px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.tile .td{margin:6px 0 12px;color:var(--mute);font-size:13px;line-height:1.4}
+.tile .td+small{margin-top:auto}
+.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:0}
+.wide .ic{width:132px;margin:0;flex:none}
+.wide .wt{flex:1;min-width:0}
+.wide b{margin:0;display:block;font-size:17px}
+.wide small{display:block;margin-top:4px;padding:0;border:0;background:none;font-weight:400;font-size:13px;line-height:1.4}
+.ic{display:block;width:100%;height:84px;border-radius:16px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.ic svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic text{font:800 14px "Bricolage Grotesque",sans-serif;fill:currentColor;stroke:none}
+.ic .a{fill:var(--ac);stroke:none}.ic .as{stroke:var(--ac)}.ic .k{fill:currentColor;stroke:none}.ic .m{opacity:.42}.ic text.on{fill:#1B1440}
 .pill{display:inline-flex;align-items:center;gap:6px}
 .pill svg{width:16px;height:16px;fill:var(--gold)}
-.ex b{font:700 17px "Bricolage Grotesque",sans-serif;display:block}
-.ex small{color:var(--mute);font-size:13.5px;line-height:1.35;display:block}
 .bar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .back{flex:none;display:inline-flex;align-items:center;gap:2px;height:44px;padding:0 16px 0 8px;border-radius:99px;border:1px solid var(--line);background:linear-gradient(135deg,var(--card),var(--bg2));color:var(--ink);font:700 15px "Bricolage Grotesque",sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform .15s}
 .back svg{width:24px;height:24px;fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -93,16 +120,16 @@ input[type=range]{width:100%;accent-color:var(--gold);height:36px;margin:2px 0 1
 textarea{width:100%;min-height:230px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font:inherit;margin-bottom:10px;resize:vertical}
 .tip{color:var(--mute);font-size:13.5px;margin:12px 4px 0}
 .rt{display:flex;align-items:center;gap:8px}
-.lg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:3px}
+.lg{display:flex;align-items:center;height:38px;background:var(--sf);border:1px solid var(--line);border-radius:99px;padding:3px;box-shadow:var(--sh)}
 .top h1,.pill{white-space:nowrap}
 .top{gap:8px}
-@media (max-width:400px){.top h1{font-size:18px}.rt{gap:5px}.pill{padding:6px 8px;font-size:13px;gap:4px}.lg button{padding:6px 7px}.thm{width:32px;height:32px}.thm svg{width:17px;height:17px}}
+@media (max-width:400px){.top h1{font-size:18px}.rt{gap:5px}.pill{padding:0 9px;height:34px;font-size:13px;gap:4px}.lg{height:34px}.lg button{padding:0 7px}.thm{width:34px;height:34px}.thm svg{width:17px;height:17px}}
 @media (max-width:430px){.pd{display:none}}
-.thm{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--gold);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .2s}
+.thm{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--sf);color:var(--gold);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .2s;box-shadow:var(--sh)}
 .thm:active{transform:scale(.9) rotate(-20deg)}
 .thm svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .thm:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-.lg button{border:0;background:transparent;color:var(--mute);font:700 13px Figtree,sans-serif;padding:6px 10px;border-radius:99px;cursor:pointer}
+.lg button{border:0;background:transparent;color:var(--mute);font:700 13px Figtree,sans-serif;padding:0 10px;height:100%;border-radius:99px;cursor:pointer}
 .lg button.on{background:var(--gold);color:#241300}
 .lg button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 #nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:calc(100% - 28px);max-width:420px;display:flex;gap:6px;padding:6px;border-radius:30px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:20}
@@ -110,22 +137,33 @@ textarea{width:100%;min-height:230px;border-radius:16px;border:1px solid var(--l
 #nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #nav button.on{background:linear-gradient(135deg,#FFD97A,var(--gold) 60%,#FF9F43);color:#241300}
 #nav button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
-.big2{padding:16px}.big2 b{font-size:26px;margin-top:4px;color:var(--gold)}
-.panel{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px 14px 16px}
-.bars{display:flex;justify-content:space-between;gap:8px}
-.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 24px}
+.big2,.panel,.rec{position:relative;overflow:hidden;background:var(--sf);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh)}
+.big2::before,.panel::before,.rec::before{content:"";position:absolute;right:-34px;top:-34px;width:120px;height:120px;border-radius:50%;background:var(--ac);opacity:.1;filter:blur(28px);pointer-events:none}
+.big2{--ac:var(--cyan);padding:16px}
+.big2.sr{--ac:var(--gold)}
+.big2 .gl{color:var(--mute);font-weight:600;font-size:14px}
+.big2:not(.sr) .gi{background:linear-gradient(135deg,#9CF3F6,#5CE1E6);color:#0A1630}
+.big2 b{display:block;margin-top:14px;font:800 30px/1.05 "Bricolage Grotesque",sans-serif;color:var(--ac);letter-spacing:-.02em}
+.big2 b small{font-size:16px;font-weight:700;color:var(--mute);letter-spacing:0}
+.panel{--ac:var(--cyan);padding:18px 14px 16px}
+.bars{position:relative;display:flex;justify-content:space-between;gap:6px}
+@media (max-width:360px){.bars{gap:4px}.dn{padding:3px 5px;font-size:12px}.panel{padding:16px 10px 14px}}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}
 .trk{width:100%;max-width:34px;height:150px;border-radius:99px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:flex-end;overflow:hidden}
 .fil{width:100%;border-radius:99px;background:linear-gradient(180deg,#FFD97A,#FF9F43)}
 .col.full .fil{background:linear-gradient(180deg,#9CF3F6,var(--cyan))}
 .mv{font:700 13px "Bricolage Grotesque",sans-serif;color:var(--ink)}
-.dn{font-size:12.5px;color:var(--mute);font-weight:600}
-.col.now .dn{color:var(--gold)}
+.dn{font-size:12.5px;color:var(--mute);font-weight:600;padding:3px 8px;border-radius:99px;border:1px solid transparent}
+.col.now .dn{color:var(--ink);background:var(--bg);border-color:var(--line)}
+.pf{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
+.pf i{display:inline-block;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#9CF3F6,var(--cyan))}
 .recs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.rec{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 6px;text-align:center}
-.rec span{display:inline-block;font:700 13px Figtree,sans-serif;padding:3px 10px;border-radius:99px;background:var(--bg2);color:var(--cyan)}
-.rec b{display:block;font:800 26px "Bricolage Grotesque",sans-serif;margin:8px 0 0}
-.rec small{color:var(--mute);font-size:12px}
+.rec{--ac:var(--pink);padding:16px 8px 14px;text-align:center}
+.rec span{position:relative;display:inline-block;font:600 12px/1 Figtree,sans-serif;padding:6px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.rec b{position:relative;display:block;font:800 26px "Bricolage Grotesque",sans-serif;margin:12px 0 2px}
+.rec.has b{color:var(--pink)}
+.rec small{position:relative;color:var(--mute);font-size:12px}
 </style>
 </head>
 <body>
@@ -133,18 +171,19 @@ textarea{width:100%;min-height:230px;border-radius:16px;border:1px solid var(--l
 <nav id="nav" aria-label="Ana menü"><button data-t="home" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg><span id="nh">Ana sayfa</span></button><button data-t="stats"><svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg><span id="ns">İstatistikler</span></button></nav>
 <script>
 const $=s=>document.querySelector(s),app=$("#app");
+const V=b=>`<svg viewBox='0 0 120 80' aria-hidden='true'>${b}</svg>`;
 const EX=[
-{id:"takip",n:"Takip hattı",d:"Işığı gözlerinle yumuşakça izle. Akıcı satır takibi kazanırsın.",ic:`<svg viewBox='0 0 24 24'><path d='M12 12c-2-3-3.5-4-5.5-4a4 4 0 000 8c2 0 3.5-1 5.5-4zm0 0c2 3 3.5 4 5.5 4a4 4 0 000-8c-2 0-3.5 1-5.5 4z'/><circle class='f' cx='12' cy='12' r='1.6'/></svg>`,fg:"#2A1600",bg:"linear-gradient(135deg,#FFC857,#FF8A3D)"},
-{id:"sicra",n:"Satır sıçraması",d:"Satır başı ve sonu arasında hızlı göz atlayışları. Okurken zıplama hızın artar.",ic:`<svg viewBox='0 0 24 24'><path d='M4 5v14M20 5v14M8 12h8M13 8l4 4-4 4'/></svg>`,fg:"#06193A",bg:"linear-gradient(135deg,#5CE1E6,#3B82F6)"},
-{id:"schulte",n:"Çevresel görüş",d:"Ortaya bak, 1’den 25’e kadar sayıları çevresel görüşünle bul.",ic:`<svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='4.5'/><circle class='f' cx='12' cy='12' r='1.3'/></svg>`,fg:"#fff",bg:"linear-gradient(135deg,#FF5D8F,#B14DFF)"},
-{id:"rsvp",n:"Tek kelime okuma",d:"Kelimeler tek noktada akar. Göz hareketi olmadan hızlanmayı dene.",ic:`<svg viewBox='0 0 24 24'><path d='M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14'/></svg>`,fg:"#052B2A",bg:"linear-gradient(135deg,#7CF29A,#16A394)"},
-{id:"genis",n:"Genişleyen odak",d:"Ortadaki noktaya bak, sağa ve sola genişleyen harf ve sayıları aynı anda görmeye çalış.",ic:`<svg viewBox='0 0 24 24'><path d='M12 9v6M8 7v10M16 7v10M4 5v14M20 5v14'/></svg>`,fg:"#1B2A00",bg:"linear-gradient(135deg,#FFE27A,#7CF29A)"}];
+{id:"takip",n:"Takip hattı",d:"Işığı gözlerinle yumuşakça izle. Akıcı satır takibi kazanırsın.",ic:()=>V(`<path class='m' stroke-width='2.4' stroke-dasharray='0.1 6' d='M60 40C72 22 98 22 98 40S72 58 60 40 22 22 22 40 48 58 60 40'/><path d='M66 32.6C72 26 80 23.5 86 23.6'/><circle class='a' cx='88' cy='24' r='5.5'/><circle class='as' cx='88' cy='24' r='10' stroke-width='1.5' opacity='.5'/>`)},
+{id:"sicra",n:"Satır sıçraması",d:"Satır başı ve sonu arasında hızlı göz atlayışları. Okurken zıplama hızın artar.",ic:()=>V(`<rect class='k m' x='16' y='30' width='88' height='5' rx='2.5'/><rect class='k m' x='16' y='46' width='70' height='5' rx='2.5'/><rect class='k m' x='16' y='62' width='80' height='5' rx='2.5'/><path stroke-dasharray='3 4' d='M18 26Q60 2 102 26'/><path class='m' stroke-dasharray='3 4' d='M102 36 20 44'/><circle class='k' cx='18' cy='26' r='3.5'/><circle class='a' cx='102' cy='26' r='5.5'/>`)},
+{id:"schulte",n:"Çevresel görüş",d:"Ortaya bak, 1’den 25’e kadar sayıları çevresel görüşünle bul.",ic:()=>V(`<rect class='a' x='51.6' y='51.9' width='16.7' height='16.7' rx='2'/><rect x='31' y='12' width='58' height='58' rx='5' stroke-width='1.8'/><path class='m' stroke-width='1.5' d='M50.3 12v58M69.6 12v58M31 31.3h58M31 50.6h58'/><g text-anchor='middle'><text x='40.7' y='26.6'>4</text><text x='60' y='26.6'>9</text><text x='79.3' y='26.6'>2</text><text x='40.7' y='45.9'>3</text><text x='79.3' y='45.9'>7</text><text x='40.7' y='65.2'>8</text><text class='on' x='60' y='65.2'>1</text><text x='79.3' y='65.2'>6</text></g><circle class='a' cx='60' cy='41' r='4'/>`)},
+{id:"rsvp",n:"Tek kelime okuma",d:"Kelimeler tek noktada akar. Göz hareketi olmadan hızlanmayı dene.",ic:()=>{const[a,c,b,x]=S.lang=="en"?["r","e","ad",48.15]:["o","k","uma",45.35];return V(`<rect class='m' x='12' y='24' width='96' height='34' rx='5'/><path d='M60 12v8M60 62v8'/><text x='${x}' y='47' style='font-size:16px'>${a}<tspan class='a'>${c}</tspan>${b}</text>`)}},
+{id:"genis",n:"Genişleyen odak",d:"Ortadaki noktaya bak, sağa ve sola genişleyen harf ve sayıları aynı anda görmeye çalış.",ic:()=>V(`<path class='m' d='M60 18v10M60 52v10'/><g text-anchor='middle'><text x='44' y='45'>B</text><text x='76' y='45'>7</text><text x='28' y='45' opacity='.6'>4</text><text x='92' y='45' opacity='.6'>K</text><text x='12' y='45' opacity='.3'>R</text><text x='108' y='45' opacity='.3'>2</text></g><circle class='a' cx='60' cy='40' r='4.5'/>`)}];
 const TEXT="Hızlı okumanın temeli gözlerin metin üzerinde nasıl hareket ettiğidir. Çoğu kişi kelimeleri tek tek okur ve gözünü sık sık geriye götürür. Düzenli göz egzersizleri bakış alanını genişletir, geri dönüşleri azaltır ve satırlar arasında daha akıcı geçiş sağlar. Her gün birkaç dakika çalışmak, okuma hızında gözle görülür bir fark yaratır. Rahat otur, omuzlarını gevşet ve gözlerini yormadan devam et.";
 let S={m:0,days:[],streak:0,best:0};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem("goz")||"{}"))}catch(e){}
 S.log=S.log||{};if(S.t&&!S.log[S.t.d])S.log[S.t.d]=S.t.s;S.tot=S.tot||(S.t?S.t.s:0);
 S.lang=S.lang||"tr";
-const D={tr:Object.assign({"app": "Göz Atölyesi", "title": "Göz Atölyesi – Hızlı Okuma Göz Egzersizleri", "h": "Gözlerini hızlı okumaya hazırla", "hp": "Günde {x} dakika yeter. Bir egzersiz seç ve başla.", "gsel": "Günlük hedef süresi", "toL": "Aydınlık temaya geç", "toD": "Karanlık temaya geç", "ex": "Egzersizler", "tip": "İpucu: Ekranı göz hizasında, 30–40 cm uzakta tut. Başını sabit bırak, sadece gözlerini hareket ettir.", "days": "gün", "back": "Geri", "home": "Ana sayfa", "stats": "İstatistikler", "menu": "Ana menü", "goal": "Günlük hedef", "dk": "dk", "done": "Bugünkü hedefini tamamladın!", "left": "Hedefe {x} dk kaldı", "tot": "Toplam süre", "sr": "Gün serisi", "wk": "Haftalık aktivite", "g10": "Günlük hedef: {x} dakika", "rec": "Çevresel görüş rekorları", "sec": "saniye", "none": "henüz yok", "dn": "Pzt,Sal,Çar,Per,Cum,Cmt,Paz", "takipn": "Takip hattı", "takipd": "Işığı gözlerinle yumuşakça izle. Akıcı satır takibi kazanırsın.", "sicran": "Satır sıçraması", "sicrad": "Satır başı ve sonu arasında hızlı göz atlayışları. Okurken zıplama hızın artar.", "schulten": "Çevresel görüş", "schulted": "Ortaya bak, 1’den 25’e kadar sayıları çevresel görüşünle bul.", "rsvpn": "Tek kelime okuma", "rsvpd": "Kelimeler tek noktada akar. Göz hareketi olmadan hızlanmayı dene.", "genisn": "Genişleyen odak", "genisd": "Ortadaki noktaya bak, sağa ve sola genişleyen harf ve sayıları aynı anda görmeye çalış.", "start": "Başlat", "stop": "Durdur", "hiz": "Hız", "kdk": "kelime/dk", "tm1": "Başlat’a dokun ve ışığı sadece gözlerinle takip et.", "yat": "Yatay", "dik": "Dikey", "son": "Sonsuzluk", "dai": "Daire", "tm2": "Işık satır başı ile satır sonu arasında zıplar. Başını oynatma, gözünle yakala.", "zig": "Satır zikzağı", "rnd": "Rastgele", "nw": "Yeni tablo", "t0": "Gözünü tablonun ortasına sabitle, sayılara bakmadan çevresel görüşle ara.", "best": "En iyi süre (", "fin": "Bitti:", "newr": "Yeni rekor!", "sn": "sn", "tm3": "Kelimeler tek noktada akacak. Gözünü kırmızı harfe sabitle.", "c1": "Tek kelime", "c2": "İkili", "c3": "Üçlü", "aria": "Okunacak metin", "hrf": "Harf", "say": "Sayı", "kar": "Karışık", "gtip": "Gözlerini ortadaki noktaya sabitle. Sağa ve sola aynı anda genişleyen karakterleri noktadan bakmadan görmeye çalış."},{tx:TEXT}),en:Object.assign({"app": "Eye Studio", "title": "Eye Studio – Speed Reading Eye Exercises", "h": "Get your eyes ready for speed reading", "hp": "{x} minutes a day is enough. Pick an exercise and start.", "gsel": "Daily goal length", "toL": "Switch to light theme", "toD": "Switch to dark theme", "ex": "Exercises", "tip": "Tip: Hold the screen at eye level, 30–40 cm away. Keep your head still and move only your eyes.", "days": "days", "back": "Back", "home": "Home", "stats": "Statistics", "menu": "Main menu", "goal": "Daily goal", "dk": "min", "done": "You hit today’s goal!", "left": "{x} min left", "tot": "Total time", "sr": "Day streak", "wk": "Weekly activity", "g10": "Daily goal: {x} minutes", "rec": "Peripheral vision records", "sec": "seconds", "none": "none yet", "dn": "Mon,Tue,Wed,Thu,Fri,Sat,Sun", "takipn": "Tracking line", "takipd": "Follow the light smoothly with your eyes to build fluent line tracking.", "sicran": "Line jumps", "sicrad": "Quick eye jumps between line start and end to speed up your reading saccades.", "schulten": "Peripheral vision", "schulted": "Look at the center and find the numbers in order using your peripheral vision.", "rsvpn": "Word flash reading", "rsvpd": "Words flow at a single point. Speed up without moving your eyes.", "genisn": "Expanding focus", "genisd": "Look at the center dot and try to see the letters and numbers expanding left and right at once.", "start": "Start", "stop": "Stop", "hiz": "Speed", "kdk": "words/min", "tm1": "Tap Start and follow the light with your eyes only.", "yat": "Horizontal", "dik": "Vertical", "son": "Infinity", "dai": "Circle", "tm2": "The light jumps between line start and end. Keep your head still and catch it with your eyes.", "zig": "Line zigzag", "rnd": "Random", "nw": "New table", "t0": "Fix your eyes on the center of the table and find the numbers with your peripheral vision.", "best": "Best time (", "fin": "Finished:", "newr": "New record!", "sn": "s", "tm3": "Words will flow at one point. Fix your eyes on the red letter.", "c1": "Single", "c2": "Pair", "c3": "Triple", "aria": "Text to read", "hrf": "Letters", "say": "Numbers", "kar": "Mixed", "gtip": "Fix your eyes on the center dot. Try to see the characters expanding left and right at once without looking away from the dot."},{tx:"The foundation of speed reading is how your eyes move across the text. Most people read word by word and often send their eyes back. Regular eye exercises widen your field of view, reduce regressions and make the move between lines smoother. Practicing a few minutes every day makes a noticeable difference in reading speed. Sit comfortably, relax your shoulders and carry on without straining your eyes."})};
+const D={tr:Object.assign({"app": "Göz Atölyesi", "title": "Göz Atölyesi – Hızlı Okuma Göz Egzersizleri", "h": "Gözlerini hızlı okumaya hazırla", "hp": "Günde {x} dakika yeter. Bir egzersiz seç ve başla.", "gsel": "Günlük hedef süresi", "toL": "Aydınlık temaya geç", "toD": "Karanlık temaya geç", "exn": "{x} egzersiz", "takips": "Akıcı takip", "sicras": "Göz sıçraması", "schultes": "Görüş alanı", "rsvps": "Okuma hızı", "geniss": "Odak genişliği", "sicrak": "Satır başından sonuna hızla atla.", "schultek": "Ortaya bak, sayıları sırayla bul.", "rsvpk": "Kelimeler tek noktada akar.", "genisk": "Noktaya bak, iki yanı birden gör.", "ex": "Egzersizler", "tip": "İpucu: Ekranı göz hizasında, 30–40 cm uzakta tut. Başını sabit bırak, sadece gözlerini hareket ettir.", "days": "gün", "back": "Geri", "home": "Ana sayfa", "stats": "İstatistikler", "menu": "Ana menü", "goal": "Günlük hedef", "dk": "dk", "done": "Bugünkü hedefini tamamladın!", "left": "Hedefe {x} dk kaldı", "tot": "Toplam süre", "sr": "Gün serisi", "wk": "Haftalık aktivite", "g10": "Günlük hedef: {x} dakika", "rec": "Çevresel görüş rekorları", "sec": "saniye", "none": "henüz yok", "dn": "Pzt,Sal,Çar,Per,Cum,Cmt,Paz", "takipn": "Takip hattı", "takipd": "Işığı gözlerinle yumuşakça izle. Akıcı satır takibi kazanırsın.", "sicran": "Satır sıçraması", "sicrad": "Satır başı ve sonu arasında hızlı göz atlayışları. Okurken zıplama hızın artar.", "schulten": "Çevresel görüş", "schulted": "Ortaya bak, 1’den 25’e kadar sayıları çevresel görüşünle bul.", "rsvpn": "Tek kelime okuma", "rsvpd": "Kelimeler tek noktada akar. Göz hareketi olmadan hızlanmayı dene.", "genisn": "Genişleyen odak", "genisd": "Ortadaki noktaya bak, sağa ve sola genişleyen harf ve sayıları aynı anda görmeye çalış.", "start": "Başlat", "stop": "Durdur", "hiz": "Hız", "kdk": "kelime/dk", "tm1": "Başlat’a dokun ve ışığı sadece gözlerinle takip et.", "yat": "Yatay", "dik": "Dikey", "son": "Sonsuzluk", "dai": "Daire", "tm2": "Işık satır başı ile satır sonu arasında zıplar. Başını oynatma, gözünle yakala.", "zig": "Satır zikzağı", "rnd": "Rastgele", "nw": "Yeni tablo", "t0": "Gözünü tablonun ortasına sabitle, sayılara bakmadan çevresel görüşle ara.", "best": "En iyi süre (", "fin": "Bitti:", "newr": "Yeni rekor!", "sn": "sn", "tm3": "Kelimeler tek noktada akacak. Gözünü kırmızı harfe sabitle.", "c1": "Tek kelime", "c2": "İkili", "c3": "Üçlü", "aria": "Okunacak metin", "hrf": "Harf", "say": "Sayı", "kar": "Karışık", "gtip": "Gözlerini ortadaki noktaya sabitle. Sağa ve sola aynı anda genişleyen karakterleri noktadan bakmadan görmeye çalış."},{tx:TEXT}),en:Object.assign({"app": "Eye Studio", "title": "Eye Studio – Speed Reading Eye Exercises", "h": "Get your eyes ready for speed reading", "hp": "{x} minutes a day is enough. Pick an exercise and start.", "gsel": "Daily goal length", "toL": "Switch to light theme", "toD": "Switch to dark theme", "exn": "{x} exercises", "takips": "Smooth tracking", "sicras": "Saccade speed", "schultes": "Field of view", "rsvps": "Reading speed", "geniss": "Focus span", "sicrak": "Jump fast between line ends.", "schultek": "Look at the center, find numbers in order.", "rsvpk": "Words flash at a single point.", "genisk": "Watch the dot, see both sides.", "ex": "Exercises", "tip": "Tip: Hold the screen at eye level, 30–40 cm away. Keep your head still and move only your eyes.", "days": "days", "back": "Back", "home": "Home", "stats": "Statistics", "menu": "Main menu", "goal": "Daily goal", "dk": "min", "done": "You hit today’s goal!", "left": "{x} min left", "tot": "Total time", "sr": "Day streak", "wk": "Weekly activity", "g10": "Daily goal: {x} minutes", "rec": "Peripheral vision records", "sec": "seconds", "none": "none yet", "dn": "Mon,Tue,Wed,Thu,Fri,Sat,Sun", "takipn": "Tracking line", "takipd": "Follow the light smoothly with your eyes to build fluent line tracking.", "sicran": "Line jumps", "sicrad": "Quick eye jumps between line start and end to speed up your reading saccades.", "schulten": "Peripheral vision", "schulted": "Look at the center and find the numbers in order using your peripheral vision.", "rsvpn": "Word flash reading", "rsvpd": "Words flow at a single point. Speed up without moving your eyes.", "genisn": "Expanding focus", "genisd": "Look at the center dot and try to see the letters and numbers expanding left and right at once.", "start": "Start", "stop": "Stop", "hiz": "Speed", "kdk": "words/min", "tm1": "Tap Start and follow the light with your eyes only.", "yat": "Horizontal", "dik": "Vertical", "son": "Infinity", "dai": "Circle", "tm2": "The light jumps between line start and end. Keep your head still and catch it with your eyes.", "zig": "Line zigzag", "rnd": "Random", "nw": "New table", "t0": "Fix your eyes on the center of the table and find the numbers with your peripheral vision.", "best": "Best time (", "fin": "Finished:", "newr": "New record!", "sn": "s", "tm3": "Words will flow at one point. Fix your eyes on the red letter.", "c1": "Single", "c2": "Pair", "c3": "Triple", "aria": "Text to read", "hrf": "Letters", "say": "Numbers", "kar": "Mixed", "gtip": "Fix your eyes on the center dot. Try to see the characters expanding left and right at once without looking away from the dot."},{tx:"The foundation of speed reading is how your eyes move across the text. Most people read word by word and often send their eyes back. Regular eye exercises widen your field of view, reduce regressions and make the move between lines smoother. Practicing a few minutes every day makes a noticeable difference in reading speed. Sit comfortably, relax your shoulders and carry on without straining your eyes."})};
 const t=(k,x)=>{const v=(D[S.lang]||D.tr)[k];return x===undefined?v:v.replace("{x}",x)};
 const dc=v=>S.lang=="en"?v:v.replace(".",",");
 const fd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const today=()=>fd(new Date());
@@ -158,16 +197,20 @@ let run=null,raf=0,tm=0,sec=0,cleanup=()=>{};
 function stop(){cancelAnimationFrame(raf);clearInterval(tm);clearTimeout(run);cleanup();cleanup=()=>{};if(sec){addSec(sec);sec=0}}
 
 const GOALS=[5,10,15],gmin=()=>GOALS.includes(S.goal)?S.goal:10;
+const AC={takip:"#FFC857",sicra:"#5CE1E6",schulte:"#FF5D8F",rsvp:"#7B5CFF",genis:"#7FB8F5"};
+function exList(){const f=EX[0],ic=e=>`<span class="ic">${e.ic()}</span>`;
+return `<button class="ex tile wide" data-id="${f.id}" style="--ac:${AC[f.id]}">${ic(f)}<span class="wt"><b>${t(f.id+"n")}</b><small>${t(f.id+"d")}</small></span></button>`+
+EX.slice(1).map(e=>`<button class="ex tile" data-id="${e.id}" style="--ac:${AC[e.id]}" aria-label="${t(e.id+"n")}: ${t(e.id+"d")}">${ic(e)}<b>${t(e.id+"n")}</b><span class="td">${t(e.id+"k")}</span><small>${t(e.id+"s")}</small></button>`).join("")}
 function goal(){const G=gmin()*60,sec=(S.log&&S.log[today()])||0,p=Math.min(100,Math.round(sec/G*100)),done=sec>=G,fm=x=>dc((Math.round(x/6)/10).toString());
-return `<div class="goal${done?" done":""}"><div class="gh"><span>${t("goal")}</span><span class="gm">${fm(Math.min(sec,G))} / ${gmin()} ${t("dk")}</span></div><div class="gp">${S.lang=="en"?p+"%":"%"+p}</div><div class="gt"><div class="gf" style="width:${sec?Math.max(3,p):0}%"></div></div><p class="gn">${done?t("done"):t("left",fm(G-sec))}</p><div class="gs" role="group" aria-label="${t("gsel")}">${GOALS.map(m=>`<button class="chip${m===gmin()?" on":""}" data-g="${m}" aria-pressed="${m===gmin()}">${m} ${t("dk")}</button>`).join("")}</div></div>`}
+return `<div class="goal${done?" done":""}"><div class="gh"><span class="gl"><span class="gi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle class="f" cx="12" cy="12" r="1.6"/></svg></span>${t("goal")}</span><span class="gm">${fm(Math.min(sec,G))} / ${gmin()} ${t("dk")}</span></div><div class="gp">${S.lang=="en"?p+"%":"%"+p}</div><div class="gt"><div class="gf" style="width:${sec?Math.max(3,p):0}%"></div></div><p class="gn">${done?t("done"):t("left",fm(G-sec))}</p><div class="gs" role="group" aria-label="${t("gsel")}">${GOALS.map(m=>`<button class="chip${m===gmin()?" on":""}" data-g="${m}" aria-pressed="${m===gmin()}">${m} ${t("dk")}</button>`).join("")}</div></div>`}
 function bindGoal(){app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{S.goal=+b.dataset.g;save();app.querySelector(".goal").outerHTML=goal();app.querySelector(".hero p").textContent=t("hp",gmin());bindGoal()})}
 function home(){stop();nav("home");
 app.innerHTML=`<div class="top"><h1>${t("app")}</h1><div class="rt"><div class="lg"><button data-l="tr" class="${S.lang=="tr"?"on":""}">TR</button><button data-l="en" class="${S.lang=="en"?"on":""}">EN</button></div><button class="thm" aria-label="${t(isDark()?"toL":"toD")}" title="${t(isDark()?"toL":"toD")}">${isDark()?SUN:MOON}</button><span class="pill" title="${streak()} ${t("days")}"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>${streak()}<span class="pd"> ${t("days")}</span></span></div></div>
 <section class="hero"><h2>${t("h")}</h2><p>${t("hp",gmin())}</p>
 <svg viewBox="0 0 300 170" fill="none"><path d="M150 85 C 190 20, 270 20, 270 85 S 190 150, 150 85 S 30 20, 30 85 S 110 150, 150 85" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round"/><circle r="9" fill="#FFC857" style="filter:drop-shadow(0 0 8px #FFC857) drop-shadow(0 0 18px rgba(255,200,87,.7))"><animateMotion dur="6s" repeatCount="indefinite" path="M150 85 C 190 20, 270 20, 270 85 S 190 150, 150 85 S 30 20, 30 85 S 110 150, 150 85"/></circle></svg></section>
 ${goal()}
-<h3 class="sec">${t("ex")}</h3><div class="list">${EX.map(e=>`<button class="ex" data-id="${e.id}"><span class="ic" style="background:${e.bg};color:${e.fg}">${e.ic}</span><span><b>${t(e.id+"n")}</b><small>${t(e.id+"d")}</small></span></button>`).join("")}</div>
-<p class="tip">${t("tip")}</p>`;
+<div class="exh"><h3 class="sec">${t("ex")}</h3><span>${t("exn",EX.length)}</span></div><div class="list">${exList()}</div>
+<div class="tipc"><span class="gi"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle class="f" cx="12" cy="12" r="2.6"/></svg></span><p>${t("tip").replace(/^([^:]+:)/,"<b>$1</b>")}</p></div>`;
 app.querySelectorAll(".ex").forEach(b=>b.onclick=()=>open(b.dataset.id));bindGoal();app.querySelectorAll(".lg button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));$(".thm").onclick=toggleTheme;
 }
 
@@ -187,8 +230,8 @@ const GOAL=gmin()*60,names=t("dn").split(","),now=new Date(),dow=(now.getDay()+6
 const bars=names.map((nm,i)=>{const k=fd(new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow+i)),s=L[k]||0,p=s?Math.max(4,Math.min(100,s/GOAL*100)):0,m=s/60;
 return `<div class='col${k===td?" now":""}${s>=GOAL?" full":""}'><span class='mv'>${m>=1?Math.round(m):s?"&lt;1":0}</span><div class='trk'><div class='fil' style='height:${p}%'></div></div><span class='dn'>${nm}</span></div>`}).join("");
 const B=Object.assign({},S.bests);if(!B[5]&&S.best)B[5]=S.best;
-const recs=[3,4,5].map(k=>`<div class='rec'><span>${k}×${k}</span><b>${B[k]?B[k].toFixed(1):"–"}</b><small>${B[k]?t("sec"):t("none")}</small></div>`).join("");
-app.innerHTML=`<div class='top'><h1>${t("stats")}</h1></div><div class='duo'><div class='stat big2'><span>${t("tot")}</span><b>${dc(((S.tot||0)/60).toFixed(1))} ${t("dk")}</b></div><div class='stat big2'><span>${t("sr")}</span><b>${streak()} ${t("days")}</b></div></div><h3 class='sec'>${t("wk")}</h3><div class='panel'><div class='bars'>${bars}</div><p class='tip' style='margin:14px 0 0;text-align:center'>${t("g10",gmin())}</p></div><h3 class='sec' style='margin-top:22px'>${t("rec")}</h3><div class='recs'>${recs}</div>`}
+const recs=[3,4,5].map(k=>`<div class='rec${B[k]?" has":""}'><span>${k}×${k}</span><b>${B[k]?B[k].toFixed(1):"–"}</b><small>${B[k]?t("sec"):t("none")}</small></div>`).join("");
+app.innerHTML=`<div class='top'><h1>${t("stats")}</h1></div><div class='duo'><div class='big2'><span class='gl'><span class='gi'><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='8.5'/><path d='M12 7.5V12l3 2'/></svg></span>${t("tot")}</span><b>${dc(((S.tot||0)/60).toFixed(1))} <small>${t("dk")}</small></b></div><div class='big2 sr'><span class='gl'><span class='gi'><svg viewBox='0 0 24 24'><path class='f' d='M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z'/></svg></span>${t("sr")}</span><b>${streak()} <small>${t("days")}</small></b></div></div><h3 class='sec'>${t("wk")}</h3><div class='panel'><div class='bars'>${bars}</div><p class='pf'><i></i>${t("g10",gmin())}</p></div><h3 class='sec' style='margin-top:24px'>${t("rec")}</h3><div class='recs'>${recs}</div>`}
 
 function open(id){stop();nav(null);const e=EX.find(x=>x.id===id);
 app.innerHTML=`<div class="bar"><button class="back" aria-label="${t("back")}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>${t("back")}</button><h2>${t(e.id+"n")}</h2><span class="timer" id="tm">0:00</span></div><div class="stage" id="st"></div><div class="ctrl" id="ct"></div>`;
